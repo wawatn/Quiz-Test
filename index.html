@@ -65,6 +65,10 @@
     button { cursor: pointer; }
     img, svg { display: block; max-width: 100%; }
     h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.035em; font-weight: 900; }
+    .intro-copy h1,
+    .question-title,
+    .interlude-copy h2,
+    #nameScreen h2 { text-align: center; }
     p { text-wrap: pretty; }
     .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .eyebrow {
@@ -103,6 +107,7 @@
     .mark { min-width: 42px; height: 32px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-weight: 900; letter-spacing: -.06em; }
     .step-copy { flex: 1; min-width: 0; }
     .step-copy strong { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .075em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .progress-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 5px; color: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: .045em; text-transform: uppercase; }
     .progress-track { height: 7px; margin-top: 7px; background: var(--fg-soft); border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); transition: width 350ms ease; }
     .money-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
@@ -121,6 +126,26 @@
     .intro { gap: 12px; justify-content: flex-start; }
     .intro-copy h1 { font-size: clamp(28px, 8.1vw, 39px); line-height: 1.02; text-transform: none; }
     .intro-copy .lead { color: var(--muted); font-size: 14.5px; line-height: 1.34; margin: 10px 0 0; }
+    .locked-result {
+      position: relative;
+      overflow: hidden;
+      padding: 15px;
+      border: 1px solid color-mix(in oklch, var(--accent) 38%, var(--border));
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 94% 0%, color-mix(in oklch, var(--accent) 14%, transparent), transparent 38%),
+        color-mix(in oklch, var(--surface-2) 84%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in oklch, var(--fg) 8%, transparent);
+    }
+    .locked-result::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(135deg, transparent 0 15px, color-mix(in oklch, var(--fg) 2.5%, transparent) 16px 17px); }
+    .locked-title { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 11px; color: var(--accent); font-family: var(--font-mono); font-size: 10px; font-weight: 800; letter-spacing: .075em; text-align: center; text-transform: uppercase; }
+    .lock-icon { width: 15px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; flex: 0 0 auto; }
+    .lock-icon::before { content: ''; position: absolute; width: 7px; height: 7px; left: 2.5px; top: -7px; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 7px 7px 0 0; }
+    .locked-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .locked-item { min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 13px; background: color-mix(in oklch, var(--bg) 38%, transparent); }
+    .locked-item span { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 8px; line-height: 1.25; letter-spacing: .065em; text-transform: uppercase; }
+    .locked-item strong { display: block; margin-top: 5px; color: color-mix(in oklch, var(--fg) 48%, transparent); font-size: 12px; letter-spacing: .01em; filter: blur(.25px); }
+    .intro-curiosity { margin: 0; color: var(--fg); font-size: 13px; font-weight: 700; text-align: center; }
     .start-note { color: var(--muted); text-align: center; font-size: 12px; margin: -2px 0 0; }
     .premium-card, .question-card, .result-panel { background: color-mix(in oklch, var(--surface-2) 78%, transparent); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: inset 0 1px 0 color-mix(in oklch, var(--fg) 7%, transparent); }
 
@@ -216,6 +241,8 @@
     .metric-card { border: 1px solid var(--border); border-radius: 18px; padding: 12px; background: color-mix(in oklch, var(--bg) 35%, transparent); min-width: 0; }
     .metric-card small { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: .07em; text-transform: uppercase; }
     .metric-card strong { display: block; color: var(--fg); font-size: 18px; line-height: 1.05; margin-top: 5px; overflow-wrap: anywhere; }
+    .metric-card.priority { grid-column: 1 / -1; padding: 15px 16px; }
+    .metric-card.priority strong { max-width: 28ch; font-size: 17px; line-height: 1.24; overflow-wrap: normal; }
     .metric-card.accent strong { color: var(--accent); }
     .metric-card.risk strong { color: var(--risk); }
     .level-wrap { display: grid; grid-template-columns: 126px 1fr; gap: 14px; align-items: center; margin-top: 12px; }
@@ -250,6 +277,9 @@
     .map-item strong { display: block; color: var(--fg); font-size: 14px; }
     .offer-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
     .offer-list li { border: 1px solid var(--border); border-radius: 14px; padding: 10px; font-size: 12px; background: color-mix(in oklch, var(--bg) 34%, transparent); }
+    .result-screen { padding-bottom: calc(156px + var(--safe-bottom)); }
+    .offer-art { min-height: 260px; }
+    .offer-art img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; object-position: center; }
     .sticky-action { position: absolute; inset-inline: 0; bottom: 0; padding: 12px 18px calc(12px + var(--safe-bottom)); background: linear-gradient(180deg, transparent, var(--surface) 30%); display: grid; gap: 8px; }
     .microcopy { color: var(--muted); font-size: 12px; text-align: center; margin: 0; }
     .hidden { display: none !important; }
@@ -311,27 +341,35 @@
         <div class="header-line">
           <div class="mark" data-od-id="brand-mark">7%</div>
           <div class="step-copy">
-            <strong id="stepLabel">DIAGNÓSTICO NÃO INICIADO</strong>
+            <strong id="stepLabel">JORNADA NÃO INICIADA</strong>
             <div class="progress-track" aria-label="Progresso do diagnóstico"><div id="progressFill" class="progress-fill"></div></div>
+            <div class="progress-meta"><span id="levelLabel">Jornada comercial</span><span id="progressPercent">0%</span></div>
           </div>
         </div>
-        <div class="money-row" aria-label="Saldo simulado do diagnóstico">
-          <div class="money-card potential"><span>Potencial</span><strong id="potentialValue" class="num">A CALCULAR</strong></div>
-          <div class="money-card risk"><span>Em risco</span><strong id="riskValue" class="num">A CALCULAR</strong></div>
+        <div class="money-row" aria-label="Indicadores que serão revelados pelo diagnóstico">
+          <div class="money-card potential"><span>Seu potencial</span><strong id="potentialValue" class="num">SERÁ REVELADO</strong></div>
+          <div class="money-card risk"><span>Seu ponto cego</span><strong id="riskValue" class="num">SERÁ REVELADO</strong></div>
         </div>
       </header>
 
       <main id="content" data-od-id="main-content">
         <section id="introScreen" class="screen intro active" data-od-id="intro-screen">
           <div class="intro-copy">
-            <h1>Você conduz a venda ou apenas espera o cliente decidir?</h1>
-            <p class="lead">Responda a situações reais de venda e descubra onde suas oportunidades perdem força: diagnóstico, construção de valor, tratamento de objeções ou definição do próximo passo.</p>
+            <h1>Você vende como profissional ou ainda espera o cliente decidir?</h1>
+            <p class="lead">Responda situações reais de venda e descubra se hoje você está mais perto dos 93% que apenas tiram pedido ou dos 7% que conduzem decisões com método.</p>
           </div>
-          <figure class="media-card compact intro-media" role="img" aria-label="Especialista em apresentação com luz dramática azul e laranja">
-            <img src="ChatGPT-Image-16-de-jul.-de-2026_-09_29_19.png" alt="Especialista conduzindo uma apresentação com headset, mão erguida e iluminação azul e laranja" loading="eager" decoding="async" fetchpriority="high" />
-          </figure>
+          <div class="locked-result" data-od-id="locked-result-card" aria-label="Painel de resultado ainda bloqueado">
+            <div class="locked-title"><span class="lock-icon" aria-hidden="true"></span>Responda o questionário para descobrir o seu perfil</div>
+            <div class="locked-grid">
+              <div class="locked-item"><span>Perfil comercial</span><strong>Será revelado</strong></div>
+              <div class="locked-item"><span>Principal travamento</span><strong>Será revelado</strong></div>
+              <div class="locked-item"><span>Tríade da Performance</span><strong>Será revelada</strong></div>
+              <div class="locked-item"><span>Plano de evolução</span><strong>Será revelado</strong></div>
+            </div>
+          </div>
+          <p class="intro-curiosity">Ao final, você verá onde sua venda mais perde força.</p>
           <button class="primary-btn" data-od-id="start-quiz-button" id="startBtn">COMEÇAR MEU DIAGNÓSTICO</button>
-          <p class="start-note">Leva aproximadamente 4 minutos • Resultado imediato</p>
+          <p class="start-note">Leva poucos minutos. Responda com sinceridade para receber uma leitura mais precisa.</p>
         </section>
 
         <section id="questionScreen" class="screen question-screen" data-od-id="question-screen">
@@ -387,8 +425,7 @@
             <div class="metric-grid">
               <div class="metric-card accent"><small>Nível de profissionalização</small><strong id="levelText">58%</strong></div>
               <div class="metric-card"><small>Principal travamento</small><strong id="mainBlock">Condução comercial</strong></div>
-              <div class="metric-card"><small>Potencial analisado</small><strong id="potentialAnalyzed">R$ 0</strong></div>
-              <div class="metric-card risk"><small>Estimativa em risco</small><strong id="riskAnalyzed">R$ 0</strong></div>
+              <div class="metric-card priority"><small>Prioridade de desenvolvimento</small><strong id="developmentPriority">Diagnóstico, valor e próximo passo</strong></div>
             </div>
           </div>
 
@@ -417,7 +454,7 @@
           <div class="result-panel" data-od-id="money-path-panel">
             <h3>Caminho do dinheiro</h3>
             <div class="money-flow" id="moneyFlow"></div>
-            <p class="note">Estimativa educacional baseada nas oportunidades simuladas e nas respostas. Não representa promessa ou garantia de faturamento.</p>
+            <p class="note">Simulação educativa baseada nas respostas do diagnóstico. Não representa promessa ou garantia de faturamento.</p>
           </div>
 
           <figure class="media-card" data-od-id="result-specialist-image" role="img" aria-label="Especialista apresentando o diagnóstico personalizado">
@@ -446,6 +483,16 @@
             <p class="question-help">Seu diagnóstico revelou o ponto de partida. O treinamento mostra como desenvolver essa base.</p>
           </div>
 
+          <div class="result-panel" data-od-id="recognition-commitment-card">
+            <p class="eyebrow">Confirmação de percepção</p>
+            <h3>Isso faz sentido para você?</h3>
+            <div class="answer-list" id="recognitionList">
+              <button class="answer-btn" data-value="percebi"><strong>Sim, eu nunca tinha percebido dessa forma.</strong><span>Reconheço o padrão que apareceu.</span></button>
+              <button class="answer-btn" data-value="entendi"><strong>Sim, agora entendo por que algumas vendas travam.</strong><span>Consigo enxergar onde a conversa perde força.</span></button>
+              <button class="answer-btn" data-value="desenvolver"><strong>Sim, preciso desenvolver essa parte.</strong><span>Quero transformar percepção em prática.</span></button>
+            </div>
+          </div>
+
           <div class="result-panel" data-od-id="commitment-card">
             <p class="eyebrow">Pergunta de compromisso</p>
             <h3>Você venderia com mais segurança se soubesse exatamente o que fazer em cada etapa?</h3>
@@ -457,9 +504,8 @@
           </div>
 
           <div class="result-panel offer-wide" data-od-id="offer-card">
-            <div class="media-card placeholder-premium" role="img" aria-label="Mockup premium do treinamento com cinco aulas, Tríade da Performance, Linha da Vida Comercial e checklist">
-              <div class="visual-lines"></div>
-              <span class="placeholder-label">Mockup do treinamento: cinco aulas, Tríade da Performance, Linha da Vida Comercial, checklist e área de membros.</span>
+            <div class="media-card offer-art" role="img" aria-label="Mockup premium do treinamento com aulas, exercícios e materiais de performance comercial">
+              <img src="mockup-treinamento-vendedor-7.png" alt="Mockup do treinamento Desperte o Vendedor 7% com módulos digitais, caderno de exercícios e materiais de performance comercial" loading="lazy" decoding="async" />
             </div>
             <div>
               <p class="eyebrow">Prescrição do diagnóstico</p>
@@ -470,16 +516,18 @@
                 <div class="map-item"><strong>Sua prioridade é</strong><span id="offerPriority">Diagnóstico e condução.</span></div>
                 <div class="map-item"><strong>Dentro do Desperte, você começa por</strong><span id="offerClass">Aula 5 - Plano de evolução e Checklist do Vendedor Profissional.</span></div>
               </div>
-              <p><strong>Acesso completo por R$ 47</strong></p>
+              <h3 style="margin-top:18px;">Desperte o Vendedor 7%</h3>
+              <p>Um treinamento direto para quem quer parar de vender no improviso e começar a pensar como um vendedor profissional.</p>
               <ul class="offer-list">
-                <li>Cinco aulas práticas</li><li>Exercícios de aplicação</li><li>Acesso imediato</li><li>Garantia de sete dias</li>
+                <li>5 aulas práticas</li><li>Exercícios de aplicação</li><li>Mapa dos 93% e dos 7%</li><li>Tríade da Performance Comercial</li><li>Linha da Vida Comercial</li><li>Acesso imediato</li><li>Garantia de 7 dias</li>
               </ul>
+              <p><span style="color:var(--muted); text-decoration:line-through;">Valor real da entrega: R$ 297</span><br><strong>Hoje, por apenas R$ 47</strong></p>
             </div>
           </div>
 
           <div class="sticky-action">
             <button class="primary-btn" data-od-id="final-offer-button" id="finalCta">QUERO DESPERTAR O VENDEDOR 7%</button>
-            <p class="microcopy">Uma única oportunidade melhor conduzida pode valer mais que todo o investimento no treinamento.</p>
+            <p class="microcopy">R$ 47 é o preço da entrada. Continuar vendendo no improviso pode custar muito mais — sem promessa ou garantia de resultado.</p>
           </div>
         </section>
       </main>
@@ -490,11 +538,11 @@
 
   <script>
     const questions = [
-      { stage:'Curiosidade', dim:'postura', title:'Quando um lead pede preço logo no início, o que você faz?', help:'Essa resposta mostra se você conduz ou reage.', amount:2500, alert:['NOVA OPORTUNIDADE SIMULADA','Cliente solicitou uma proposta de R$ 2.500.'], answers:[['Envio o preço para não perder o timing.',0,'risco'],['Pergunto o contexto antes de apresentar valor.',3,'potencial'],['Explico rápido e deixo o cliente decidir.',1,'risco']] },
-      { stage:'Curiosidade', dim:'diagnostico', title:'Antes de apresentar o produto, você costuma investigar a situação do cliente?', help:'Diagnóstico vem antes da explicação.', amount:1800, answers:[['Quase nunca, ele já sabe o que quer.',0,'risco'],['Faço uma ou duas perguntas básicas.',1,'risco'],['Entendo cenário, impacto e decisão.',3,'potencial']] },
-      { stage:'Curiosidade', dim:'processo', title:'Quando envia uma proposta, qual próximo passo fica combinado?', help:'Sem próximo passo, a oportunidade esfria.', amount:2200, answers:[['Nenhum, espero ele responder.',0,'risco'],['Peço para ele me chamar quando avaliar.',1,'risco'],['Marco uma data clara para decisão ou revisão.',3,'potencial']] },
-      { stage:'Identificação', dim:'valor', title:'Se o cliente diz “vou pensar”, sua reação mais comum é:', help:'Aqui aparece o padrão de condução.', amount:1600, alert:['CLIENTE SEM PRÓXIMO PASSO','Sem condução, essa oportunidade pode esfriar.'], answers:[['Agradeço e fico aguardando.',0,'risco'],['Pergunto o que ele precisa pensar melhor.',3,'potencial'],['Mando mais informações por mensagem.',1,'risco']] },
-      { stage:'Identificação', dim:'objecao', title:'Quando escuta “está caro”, você interpreta como:', help:'Objeção raramente é só preço.', amount:1750, answers:[['Falta de dinheiro.',0,'risco'],['Sinal de que valor ainda não ficou claro.',3,'potencial'],['Momento de oferecer desconto.',1,'risco']] },
+      { stage:'Curiosidade', dim:'postura', title:'Quando um lead pede preço logo no início, o que você faz?', help:'Aqui começa a aparecer se você lidera a conversa ou apenas responde ao cliente.', amount:2500, alert:['NOVA OPORTUNIDADE SIMULADA','Cliente solicitou uma proposta de R$ 2.500.'], answers:[['Envio o preço rápido para não perder o timing.',0,'risco'],['Tento entender o contexto antes de apresentar valor.',3,'potencial'],['Explico um pouco e deixo o cliente decidir.',1,'risco']] },
+      { stage:'Curiosidade', dim:'diagnostico', title:'Antes de apresentar o produto, você entende o cenário do cliente?', help:'O vendedor profissional entende antes de apresentar.', amount:1800, answers:[['Quase nunca, normalmente o cliente já sabe o que quer.',0,'risco'],['Faço uma ou duas perguntas básicas.',1,'risco'],['Investigo cenário, impacto, urgência e decisão.',3,'potencial']] },
+      { stage:'Curiosidade', dim:'processo', title:'Depois que você envia uma proposta, o próximo passo fica claro?', help:'Sem próximo passo, até uma boa conversa pode esfriar.', amount:2200, answers:[['Não, eu envio e espero o cliente responder.',0,'risco'],['Peço para ele me chamar quando avaliar.',1,'risco'],['Combino uma data clara para decisão ou revisão.',3,'potencial']] },
+      { stage:'Identificação', dim:'valor', title:'Quando o cliente diz “vou pensar”, o que você faz?', help:'Aqui aparece se você abandona a conversa ou conduz com clareza.', amount:1600, alert:['CLIENTE SEM PRÓXIMO PASSO','Sem condução, essa oportunidade pode esfriar.'], answers:[['Agradeço e fico aguardando.',0,'risco'],['Pergunto o que ele precisa pensar melhor.',3,'potencial'],['Mando mais informações e espero retorno.',1,'risco']] },
+      { stage:'Identificação', dim:'objecao', title:'Quando o cliente diz “está caro”, o que você entende?', help:'Objeção raramente é só preço. Muitas vezes é valor que ainda não ficou claro.', amount:1750, answers:[['Falta de dinheiro.',0,'risco'],['Sinal de que o valor ainda não ficou claro.',3,'potencial'],['Hora de oferecer desconto.',1,'risco']] },
       { stage:'Identificação', dim:'comportamento', title:'Você sente que vende melhor quando o cliente já chega decidido?', help:'Dependência do cliente reduz previsibilidade.', amount:2100, answers:[['Sim, dependo muito disso.',0,'risco'],['Um pouco, mas tento conduzir.',2,'potencial'],['Não, uso um processo mesmo com cliente indeciso.',3,'potencial']] },
       { stage:'Identificação', dim:'produto', title:'Ao explicar seu produto, você começa por:', help:'Produto sem contexto vira comparação.', amount:1450, answers:[['Lista de características.',0,'risco'],['Benefícios gerais.',1,'risco'],['Problema, impacto e só depois solução.',3,'potencial']] },
       { stage:'Identificação', dim:'processo', title:'O que mais acontece depois de uma conversa boa?', help:'Boa conversa sem direção ainda pode travar.', amount:1950, answers:[['O cliente some por alguns dias.',0,'risco'],['Eu mando materiais e aguardo.',1,'risco'],['Eu confirmo próximo passo e critério de decisão.',3,'potencial']] },
@@ -517,10 +565,12 @@
     ];
 
     const interludes = {
-      4: ['OPORTUNIDADES CHEGANDO', 'O problema não é apenas gerar oportunidades.', 'É saber conduzi-las até a decisão.', 'Vendedor recebendo notificações de novas oportunidades comerciais no celular.', 'etapa-oportunidades.png'],
-      8: ['CONCEITO VENDEDOR 7%', '93% atende, explica e espera. 7% diagnostica, constrói valor e conduz.', 'Conceito interno da metodologia Vendedor 7%, não pesquisa científica.', 'Composição dividida entre vendedor passivo e vendedor condutor.'],
-      13: ['OPORTUNIDADE ESCAPANDO', 'Nem toda venda é perdida no fechamento.', 'Muitas começam a morrer nas primeiras perguntas.', 'Oportunidade comercial escapando do funil por ausência de diagnóstico, valor, objeção ou próximo passo.'],
-      18: ['TRÍADE DA PERFORMANCE', 'Sua venda só avança quando três forças trabalham juntas.', 'Produto, comportamento e competência: o elo mais fraco mostra exatamente por onde começar.', 'Três forças convergindo para um único ponto de performance comercial.', 'etapa-triade-performance.png']
+      4: ['NÍVEL CONCLUÍDO', 'Você acabou de revelar um padrão importante.', 'Suas respostas começam a mostrar se você está conduzindo a venda ou apenas reagindo ao cliente. Continue para descobrir onde sua conversa mais perde força.', 'Vendedor recebendo notificações de novas oportunidades comerciais no celular.', 'etapa-oportunidades.png'],
+      8: ['CONCEITO DA METODOLOGIA', 'Os 93% atendem. Os 7% conduzem.', 'Na metodologia Vendedor 7%, os 93% atendem, explicam e esperam; os 7% diagnosticam, constroem valor e conduzem. Este é um conceito interno da metodologia, não uma pesquisa científica.', 'Composição dividida entre vendedor passivo e vendedor condutor.'],
+      12: ['NÍVEL CONCLUÍDO', 'Você está começando a enxergar o que o cliente sente.', 'Explicar mais nem sempre constrói valor. O avanço acontece quando suas perguntas ajudam o cliente a compreender contexto, impacto e prioridade.', 'Profissional de vendas em escuta ativa, compreendendo o contexto do cliente.', 'etapa-escuta-diagnostico.png'],
+      16: ['CONSCIÊNCIA COMERCIAL', 'O problema não é falta de oportunidade. É falta de condução.', 'Lead que chega sem ser conduzido vira cotação. Lead conduzido com método vira decisão.', 'Profissional retomando a condução de uma oportunidade comercial.', 'etapa-falta-conducao.png'],
+      20: ['TRÍADE DA PERFORMANCE', 'Sua venda só avança quando três forças trabalham juntas.', 'Produto, comportamento e competência: o elo mais fraco mostra exatamente por onde começar. A Tríade da Performance faz parte da metodologia Vendedor 7%.', 'Três forças convergindo para um único ponto de performance comercial.', 'etapa-triade-performance.png'],
+      24: ['JORNADA CONCLUÍDA', 'Seu padrão comercial já pode ser transformado em um plano.', 'Você respondeu às 24 situações. Agora o diagnóstico vai mostrar seu nível, seu principal travamento e a primeira prioridade de evolução.', 'Profissional avançando com clareza para seu próximo passo comercial.', 'etapa-jornada-concluida.png']
     };
 
     const state = { index: -1, potential: 0, risk: 0, scores: {}, answers: [], commitment: '', locked: false };
@@ -557,15 +607,21 @@
     }
     function updateHeader() {
       if (state.index < 0) {
-        byId('stepLabel').textContent = 'DIAGNÓSTICO NÃO INICIADO';
+        byId('stepLabel').textContent = 'JORNADA NÃO INICIADA';
         byId('progressFill').style.width = '0%';
-        byId('potentialValue').textContent = 'A CALCULAR';
-        byId('riskValue').textContent = 'A CALCULAR';
+        byId('progressPercent').textContent = '0%';
+        byId('levelLabel').textContent = 'Jornada comercial';
+        byId('potentialValue').textContent = 'SERÁ REVELADO';
+        byId('riskValue').textContent = 'SERÁ REVELADO';
         return;
       }
       const step = Math.max(1, Math.min(questions.length, state.index + 1));
-      byId('stepLabel').textContent = `PERGUNTA ${String(step).padStart(2,'0')} DE ${questions.length}`;
-      byId('progressFill').style.width = `${Math.round((step / questions.length) * 100)}%`;
+      const pct = Math.round((step / questions.length) * 100);
+      const level = step <= 4 ? 'Nível 1 · Postura comercial' : step <= 8 ? 'Nível 2 · Diagnóstico' : step <= 12 ? 'Nível 3 · Construção de valor' : step <= 16 ? 'Nível 4 · Objeções e próximo passo' : step <= 20 ? 'Nível 5 · Tríade da Performance' : 'Nível final · Sua prescrição';
+      byId('stepLabel').textContent = `${pct}% · PERGUNTA ${String(step).padStart(2,'0')} DE ${questions.length}`;
+      byId('progressFill').style.width = `${pct}%`;
+      byId('progressPercent').textContent = `${pct}%`;
+      byId('levelLabel').textContent = level;
       const hasMoney = state.answers.length > 0;
       byId('potentialValue').textContent = hasMoney ? fmt.format(state.potential) : 'A CALCULAR';
       byId('riskValue').textContent = hasMoney ? fmt.format(state.risk) : 'A CALCULAR';
@@ -695,8 +751,7 @@
       byId('gaugeNumber').textContent = `${pct}%`;
       byId('levelGauge').style.setProperty('--gauge', `${pct}%`);
       byId('mainBlock').textContent = priority;
-      byId('potentialAnalyzed').textContent = fmt.format(total);
-      byId('riskAnalyzed').textContent = fmt.format(state.risk);
+      byId('developmentPriority').textContent = priorityFor(weak);
       byId('offerProblem').textContent = blindSpotFor(weak);
       byId('offerPriority').textContent = priority;
       byId('offerClass').textContent = classFor(weak, profile[5]);
@@ -716,6 +771,14 @@
       if (weak === 'objecao') return 'Você pode tratar objeções antes de entender o motivo real.';
       if (weak === 'diagnostico') return 'Você tende a apresentar solução antes de diagnosticar contexto, impacto e critério de decisão.';
       return 'Você tende a explicar, responder e aguardar a decisão do cliente.';
+    }
+    function priorityFor(weak) {
+      if (weak === 'valor') return 'Construção de valor antes do preço';
+      if (weak === 'diagnostico') return 'Diagnóstico antes da apresentação';
+      if (weak === 'objecao') return 'Objeções com investigação e clareza';
+      if (weak === 'processo') return 'Próximo passo claro em cada conversa';
+      if (weak === 'postura') return 'Postura, diagnóstico e condução';
+      return 'Diagnóstico, valor e próximo passo';
     }
     function classFor(weak, fallback) {
       if (weak === 'postura') return 'Aula 1 - Vendedor amador versus profissional';
@@ -738,14 +801,13 @@
       const max = Math.max(total, 1);
       byId('moneyFlow').innerHTML = [
         ['Potencial simulado', total, total],
-        ['Potencial conduzido', conducted, conducted],
-        ['Oportunidades em risco', risk, risk]
+        ['Potencial atualmente conduzido', conducted, conducted],
+        ['Oportunidades que podem estar escapando', risk, risk]
       ].map(([label, value, width], i) => `<div class="flow-step"><strong><span>${label}</span><span class="num">${fmt.format(value)}</span></strong><div class="bar-track"><div class="bar-fill" style="--w:${Math.max(6, Math.round(width/max*100))}%; background:${i===2?'var(--risk)':'var(--accent)'}"></div></div></div>`).join('');
     }
     function renderBeforeAfter(total, conducted, risk, weak) {
-      const current = [['Diagnóstico',38],['Construção de valor',44],['Condução',32],['Objeções',41],['Próximo passo',29]];
-      byId('beforeCard').innerHTML = `<div class="compare-label">Antes - padrão identificado</div><div class="finance-bars">${current.map(([l,v]) => `<div class="bar-row low"><div class="bar-head"><span>${l}</span><span>${v}%</span></div><div class="bar-track"><div class="bar-fill" style="--w:${v}%"></div></div></div>`).join('')}</div><ul><li>Responde antes de investigar.</li><li>Apresenta antes de construir valor.</li><li>Reage às objeções.</li><li>Encerra sem próximo passo.</li></ul><p class="note">Potencial analisado: ${fmt.format(total)}. Conduzido: ${fmt.format(conducted)}. Em risco: ${fmt.format(risk)}.</p>`;
-      byId('afterCard').innerHTML = `<div class="compare-label">Depois - competências desenvolvidas</div><div class="finance-bars"><div class="bar-row"><div class="bar-head"><span>Diagnóstico estruturado</span><span>em desenvolvimento</span></div><div class="bar-track"><div class="bar-fill" style="--w:76%; background:var(--good)"></div></div></div><div class="bar-row"><div class="bar-head"><span>Valor antes do preço</span><span>em desenvolvimento</span></div><div class="bar-track"><div class="bar-fill" style="--w:72%; background:var(--good)"></div></div></div><div class="bar-row"><div class="bar-head"><span>Próximo passo definido</span><span>em desenvolvimento</span></div><div class="bar-track"><div class="bar-fill" style="--w:70%; background:var(--good)"></div></div></div></div><ul><li>Mais clareza sobre o cliente.</li><li>Maior segurança na condução.</li><li>Menor dependência de desconto.</li><li>Objeções investigadas antes da resposta.</li></ul>`;
+      byId('beforeCard').innerHTML = `<div class="compare-label">Antes, seu padrão pode ser</div><ul><li>Responder antes de investigar.</li><li>Apresentar antes de construir valor.</li><li>Reagir às objeções.</li><li>Encerrar sem próximo passo.</li><li>Perder vendas sem saber onde travou.</li></ul><p class="note">Simulação atual: ${fmt.format(total)} em oportunidades analisadas; ${fmt.format(conducted)} conduzidas e ${fmt.format(risk)} que podem estar escapando.</p>`;
+      byId('afterCard').innerHTML = `<div class="compare-label">Depois, sua evolução começa por</div><ul><li>Diagnosticar antes de apresentar.</li><li>Construir valor antes do preço.</li><li>Conduzir objeções com mais segurança.</li><li>Confirmar percepção de valor antes da proposta.</li><li>Definir próximo passo com clareza.</li></ul><p class="note">A diferença entre o vendedor comum e o Vendedor 7% não está só no que ele fala. Está em como ele conduz.</p>`;
     }
     function renderFinanceBars(conducted, risk, recoverable) {
       const max = Math.max(conducted, risk, recoverable, 1);
@@ -769,6 +831,12 @@
       if (!btn) return;
       state.commitment = btn.dataset.value;
       document.querySelectorAll('#commitmentList .answer-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+    byId('recognitionList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      document.querySelectorAll('#recognitionList .answer-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
     });
     byId('finalCta').addEventListener('click', () => {
